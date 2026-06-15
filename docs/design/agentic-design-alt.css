@@ -1,0 +1,95 @@
+:root {
+  /* Colors */
+  --color-ink: #111111;
+  --color-void: #000000;
+  --color-parchment: #f5f4f0;
+  --color-snow: #ffffff;
+  --color-linen: #faf9f7;
+  --color-violet-pulse: #7c3aed;
+  --color-emerald-signal: #4ade80;
+  --color-forest-text: #16a34a;
+  --color-cobalt-link: #2563eb;
+  --color-amber-warn: #b45309;
+  --color-mist-border: #e5e5e5;
+  --color-graphite-muted: #737373;
+
+  /* Typography */
+  --font-display-xl-family: Geist;
+  --font-display-xl-size: 96px;
+  --font-display-xl-weight: 300;
+  --font-display-xl-line-height: 1;
+  --font-display-large-family: Geist;
+  --font-display-large-size: 60px;
+  --font-display-large-weight: 300;
+  --font-display-large-line-height: 63px;
+  --font-display-large-letter-spacing: -1.5px;
+  --font-display-medium-family: Geist;
+  --font-display-medium-size: 48px;
+  --font-display-medium-weight: 300;
+  --font-display-medium-line-height: 50.4px;
+  --font-display-medium-letter-spacing: -1.2px;
+  --font-heading-2xl-family: Geist;
+  --font-heading-2xl-size: 24px;
+  --font-heading-2xl-weight: 300;
+  --font-heading-2xl-line-height: 32px;
+  --font-heading-xl-family: Geist;
+  --font-heading-xl-size: 20px;
+  --font-heading-xl-weight: 300;
+  --font-heading-xl-line-height: 28px;
+  --font-body-base-family: Geist;
+  --font-body-base-size: 16px;
+  --font-body-base-weight: 400;
+  --font-body-base-line-height: 24px;
+  --font-body-small-family: Geist;
+  --font-body-small-size: 14px;
+  --font-body-small-weight: 400;
+  --font-body-small-line-height: 20px;
+  --font-body-small-letter-spacing: 0.35px;
+  --font-label-caps-family: Geist;
+  --font-label-caps-size: 11px;
+  --font-label-caps-weight: 400;
+  --font-label-caps-line-height: 16.5px;
+  --font-label-caps-letter-spacing: 1.1px;
+  --font-label-xs-caps-family: Geist;
+  --font-label-xs-caps-size: 12px;
+  --font-label-xs-caps-weight: 400;
+  --font-label-xs-caps-line-height: 16px;
+  --font-label-xs-caps-letter-spacing: 1.2px;
+  --font-code-mono-family: Geist Mono;
+  --font-code-mono-size: 12px;
+  --font-code-mono-weight: 400;
+  --font-code-mono-line-height: 24px;
+  --font-code-mono-small-family: Geist Mono;
+  --font-code-mono-small-size: 11px;
+  --font-code-mono-small-weight: 400;
+  --font-code-mono-small-line-height: 17.875px;
+  --font-typewriter-label-family: Courier Prime;
+  --font-typewriter-label-size: 11px;
+  --font-typewriter-label-weight: 400;
+  --font-typewriter-label-line-height: 16.5px;
+  --font-typewriter-label-letter-spacing: 1.1px;
+
+  /* Spacing */
+  --spacing-space-1: 4px;
+  --spacing-space-2: 8px;
+  --spacing-space-3: 10px;
+  --spacing-space-4: 12px;
+  --spacing-space-5: 16px;
+  --spacing-space-6: 20px;
+  --spacing-space-7: 24px;
+  --spacing-space-8: 28px;
+  --spacing-space-9: 32px;
+  --spacing-space-10: 40px;
+  --spacing-space-11: 48px;
+  --spacing-space-12: 64px;
+  --spacing-space-13: 80px;
+  --spacing-space-14: 128px;
+  --spacing-space-15: 224px;
+
+  /* Border Radius */
+  --radius-radius-sm: 9px;
+  --radius-radius-md: 10px;
+  --radius-radius-button: 14px;
+  --radius-radius-pill: 16px;
+
+}

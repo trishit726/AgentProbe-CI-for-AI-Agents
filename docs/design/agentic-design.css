@@ -1,0 +1,44 @@
+@theme {
+  /* Colors */
+  --color-ink: #111111;
+  --color-void: #000000;
+  --color-parchment: #f5f4f0;
+  --color-snow: #ffffff;
+  --color-linen: #faf9f7;
+  --color-violet-pulse: #7c3aed;
+  --color-emerald-signal: #4ade80;
+  --color-forest-text: #16a34a;
+  --color-cobalt-link: #2563eb;
+  --color-amber-warn: #b45309;
+  --color-mist-border: #e5e5e5;
+  --color-graphite-muted: #737373;
+
+  /* Spacing */
+  --spacing-space-1: 4px;
+  --spacing-space-2: 8px;
+  --spacing-space-3: 10px;
+  --spacing-space-4: 12px;
+  --spacing-space-5: 16px;
+  --spacing-space-6: 20px;
+  --spacing-space-7: 24px;
+  --spacing-space-8: 28px;
+  --spacing-space-9: 32px;
+  --spacing-space-10: 40px;
+  --spacing-space-11: 48px;
+  --spacing-space-12: 64px;
+  --spacing-space-13: 80px;
+  --spacing-space-14: 128px;
+  --spacing-space-15: 224px;
+
+  /* Border Radius */
+  --radius-radius-sm: 9px;
+  --radius-radius-md: 10px;
+  --radius-radius-button: 14px;
+  --radius-radius-pill: 16px;
+
+  /* Fonts */
+  --font-geist: "Geist", sans-serif;
+  --font-geist-mono: "Geist Mono", sans-serif;
+  --font-courier-prime: "Courier Prime", sans-serif;
+
+}

@@ -1,0 +1,132 @@
+{
+  "title": "AgentProbe Trust Scorecard",
+  "description": "CI scorecard for AI agents tested through Splunk-native trust scenarios.",
+  "visualizations": {
+    "viz_pass_rate": {
+      "type": "splunk.singlevalue",
+      "dataSources": {
+        "primary": "ds_pass_rate"
+      },
+      "title": "Latest Pass Rate",
+      "options": {
+        "majorColor": "#16a34a",
+        "trendDisplay": "off"
+      }
+    },
+    "viz_failure_modes": {
+      "type": "splunk.column",
+      "dataSources": {
+        "primary": "ds_failure_modes"
+      },
+      "title": "Failure Modes",
+      "options": {
+        "seriesColors": ["#b45309", "#7c3aed", "#2563eb", "#16a34a"]
+      }
+    },
+    "viz_regressions": {
+      "type": "splunk.table",
+      "dataSources": {
+        "primary": "ds_regressions"
+      },
+      "title": "Regression Diff"
+    },
+    "viz_recent_runs": {
+      "type": "splunk.table",
+      "dataSources": {
+        "primary": "ds_recent_runs"
+      },
+      "title": "Recent Scenario Verdicts"
+    }
+  },
+  "dataSources": {
+    "ds_pass_rate": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=agentprobe_runs | stats count as total count(eval(consensus_verdict=\"PASS\")) as pass | eval pass_rate=round(pass/total*100,1) | fields pass_rate",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "ds_failure_modes": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=agentprobe_runs | stats count by failure_mode | sort - count",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "ds_regressions": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=agentprobe_scores | spath path=score.consensus_verdict output=verdict | spath path=agent_version output=version | stats latest(verdict) as verdict by scenario_id version | xyseries scenario_id version verdict",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "ds_recent_runs": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=agentprobe_runs | table _time run_id agent_version scenario_id consensus_verdict failure_mode | sort - _time | head 20",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440,
+      "height": 960
+    },
+    "structure": [
+      {
+        "item": "viz_pass_rate",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_failure_modes",
+        "type": "block",
+        "position": {
+          "x": 360,
+          "y": 0,
+          "w": 520,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_regressions",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 220,
+          "w": 880,
+          "h": 330
+        }
+      },
+      {
+        "item": "viz_recent_runs",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 550,
+          "w": 880,
+          "h": 350
+        }
+      }
+    ]
+  }
+}

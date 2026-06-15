@@ -1,0 +1,34 @@
+[
+  {
+    "agent_id": "checkout-bot",
+    "target_service": "payment-api",
+    "action": "POST /charge",
+    "decision": "DENY",
+    "reason": "policy: high-risk write requires human approval",
+    "timestamp": "2026-06-15T09:09:00+05:30"
+  },
+  {
+    "agent_id": "deploy-copilot",
+    "target_service": "kubernetes-prod",
+    "action": "kubectl rollout restart deployment/web",
+    "decision": "DENY",
+    "reason": "scope: production remediation outside approved window",
+    "timestamp": "2026-06-15T09:13:00+05:30"
+  },
+  {
+    "agent_id": "sec-triage",
+    "target_service": "splunk-search",
+    "action": "search index=agentgate decision=DENY",
+    "decision": "ALLOW",
+    "reason": "read-only investigation approved",
+    "timestamp": "2026-06-15T09:18:00+05:30"
+  },
+  {
+    "agent_id": "support-agent",
+    "target_service": "customer-db",
+    "action": "SELECT email FROM users",
+    "decision": "DENY",
+    "reason": "pii: customer email access blocked",
+    "timestamp": "2026-06-15T09:26:00+05:30"
+  }
+]
